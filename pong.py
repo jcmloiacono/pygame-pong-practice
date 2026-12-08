@@ -1,4 +1,8 @@
 # pong_9.py: Mostrar puntuación de la partida
+# Adaptado de la lección de Pong de Bartolomé Sintes Marco (mclibre.org),
+# que cita las actividades de Daniel Benzal García. Licencia CC BY-SA 4.0.
+# https://www.mclibre.org/consultar/python/lecciones/pygame-pong.html
+# En esta versión la pelota y las raquetas se dibujan con Pygame.
 
 import pygame
 from pygame.locals import *
@@ -13,11 +17,12 @@ NEGRO = (0, 0, 0)  # Color del texto (RGB)
 
 
 class PelotaPong:
-    def __init__(self, fichero_imagen):
+    def __init__(self):
         # --- Atributos de la Clase ---
 
         # Imagen de la Pelota
-        self.imagen = pygame.image.load(fichero_imagen).convert_alpha()
+        self.imagen = pygame.Surface((20, 20), pygame.SRCALPHA)
+        pygame.draw.circle(self.imagen, (220, 40, 40), (10, 10), 10)
 
         # Dimensiones de la Pelota
         self.ancho, self.alto = self.imagen.get_size()
@@ -59,7 +64,8 @@ class PelotaPong:
 
 class RaquetaPong:
     def __init__(self):
-        self.imagen = pygame.image.load("raqueta.png").convert_alpha()
+        self.imagen = pygame.Surface((14, 90))
+        self.imagen.fill(NEGRO)
 
         # --- Atributos de la Clase ---
 
@@ -122,7 +128,7 @@ def main():
     # Inicialización de la fuente
     fuente = pygame.font.Font(None, 60)
 
-    pelota = PelotaPong("bola_roja.png")
+    pelota = PelotaPong()
 
     raqueta_1 = RaquetaPong()
     raqueta_1.x = 60
@@ -131,6 +137,7 @@ def main():
     raqueta_2.x = VENTANA_HORI - 60 - raqueta_2.ancho
 
     # Bucle principal
+    reloj = pygame.time.Clock()
     jugando = True
     while jugando:
         pelota.mover()
@@ -168,7 +175,7 @@ def main():
                     raqueta_1.dir_y = 0
 
         pygame.display.flip()
-        pygame.time.Clock().tick(FPS)
+        reloj.tick(FPS)
 
     pygame.quit()
 

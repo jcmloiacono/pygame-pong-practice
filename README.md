@@ -8,7 +8,18 @@ A Python and Pygame Pong exercise developed following the [mclibre.org Pong less
 
 The original source was separated from [Python3 Personal](https://github.com/jcmloiacono/Python3-Personal). It includes a player-controlled paddle, a computer-controlled paddle and a score counter.
 
-The original script refers to image files that are not present in the source collection. The project requires Python 3 and Pygame.
+During separation, the missing ball and paddle images were replaced with shapes drawn using Pygame, and the frame clock was reused. The player moves the left paddle with **W** and **S**; closing the window ends the game.
+
+### Run locally
+
+Requires Python 3, Pygame and a graphical desktop:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python pong.py
+```
 
 ### License
 
@@ -20,7 +31,18 @@ Un esercizio Pong in Python e Pygame sviluppato seguendo la [lezione Pong di mcl
 
 Il codice originale è stato separato da [Python3 Personal](https://github.com/jcmloiacono/Python3-Personal). Comprende una racchetta controllata dal giocatore, una controllata dal computer e un contatore del punteggio.
 
-Lo script originale fa riferimento a immagini non presenti nella raccolta di partenza. Il progetto richiede Python 3 e Pygame.
+Durante la separazione, le immagini mancanti della palla e delle racchette sono state sostituite con forme disegnate da Pygame e il clock dei fotogrammi è stato riutilizzato. Il giocatore muove la racchetta sinistra con **W** e **S**; la chiusura della finestra termina la partita.
+
+### Esecuzione locale
+
+Sono necessari Python 3, Pygame e un desktop grafico:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python pong.py
+```
 
 ### Licenza
 
